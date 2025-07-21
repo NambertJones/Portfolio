@@ -4,61 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Nambert Jones L | Full Stack Dev</title>
+
+  <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto+Mono&display=swap" rel="stylesheet">
+  
+  <!-- Typed.js & AOS -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <!-- SEO + Social Preview -->
+  <meta name="description" content="Portfolio of Nambert Jones L, Full Stack Developer and Tech Enthusiast.">
+  <meta property="og:title" content="Nambert Jones L | Full Stack Developer">
+  <meta property="og:image" content="https://yourdomain.com/preview.png">
+  <meta property="og:description" content="Crafting futuristic web apps using React, Node, and AI.">
+  <link rel="icon" href="favicon.ico" />
+
   <style>
-    /* RESET */
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
     body {
-      background: #0f0f0f;
-      color: #00ffe7;
+      background: #121212;
+      color: #eaeaea;
       font-family: 'Roboto Mono', monospace;
-      overflow-x: hidden;
-      position: relative;
     }
 
     header {
       text-align: center;
-      padding: 5rem 1rem 2rem;
-      background: radial-gradient(ellipse at center, #111 0%, #000 100%);
+      padding: 6rem 1rem 2rem;
+      background: radial-gradient(ellipse at center, #1c1c1c 0%, #121212 100%);
     }
 
     header h1 {
       font-family: 'Orbitron', sans-serif;
       font-size: 3.5rem;
-      color: #00ffe7;
-      text-shadow: 0 0 10px #00ffe7;
+      color: #3cf2c5;
+      text-shadow: 0 0 8px rgba(60, 242, 197, 0.4);
     }
 
-    header .typed {
+    .typed {
       font-size: 1.2rem;
+      color: #ff4f81;
       margin-top: 1rem;
-      color: #ff007a;
-      text-shadow: 0 0 5px #ff007a;
+      text-shadow: 0 0 5px rgba(255, 79, 129, 0.4);
     }
 
     nav {
       display: flex;
       justify-content: center;
-      gap: 2rem;
-      margin: 1rem 0 3rem;
+      gap: 1.5rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: #ffffff;
+      color: #eaeaea;
       text-decoration: none;
-      font-weight: bold;
       padding: 0.5rem 1rem;
-      background: #1a1a1a;
-      border: 1px solid #00ffe7;
+      border: 1px solid #3cf2c5;
       border-radius: 5px;
       transition: 0.3s;
     }
 
-    nav a:hover {
-      background: #00ffe7;
-      color: #000;
+    nav a:hover, nav a.active {
+      background: #3cf2c5;
+      color: #121212;
     }
 
     section {
@@ -68,64 +83,68 @@
     }
 
     h2 {
-      color: #ff007a;
-      border-bottom: 2px solid #00ffe7;
+      border-bottom: 2px solid #3cf2c5;
       display: inline-block;
       margin-bottom: 1rem;
-      font-size: 1.8rem;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
+      color: #ff4f81;
     }
 
     .skills img {
       width: 50px;
-      transition: 0.3s transform;
+      margin: 10px;
+      transition: transform 0.3s;
     }
 
     .skills img:hover {
       transform: scale(1.3);
     }
 
-    .project {
-      background: #1a1f2b;
+    .project, .testimonial, .timeline-item {
+      background: #1e1e1e;
       padding: 1.5rem;
-      border-left: 4px solid #00ffe7;
+      border-left: 4px solid #3cf2c5;
       border-radius: 10px;
       margin-bottom: 2rem;
       transition: 0.3s;
     }
 
     .project:hover {
+      background: #2a2a2a;
       transform: scale(1.02);
-      background: #222835;
     }
 
-    .project h3 {
-      color: #00ffe7;
+    .project h3, .testimonial strong {
+      color: #3cf2c5;
     }
 
-    .project p {
-      margin-top: 0.5rem;
-      color: #ccc;
-    }
-
-    .contact p a {
-      color: #00ffe7;
+    .contact a {
+      color: #3cf2c5;
       text-decoration: underline;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: #3cf2c5;
+      color: #121212;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #2fe3b4;
     }
 
     footer {
       text-align: center;
       padding: 2rem;
-      background: #111;
-      color: #666;
+      background: #1a1a1a;
+      color: #777;
     }
 
-    /* Background Animation */
     .particles {
       position: fixed;
       top: 0; left: 0;
@@ -133,95 +152,110 @@
       height: 100%;
       background: url('https://assets.codepen.io/13471/sparkles.gif') center/cover;
       z-index: -1;
-      opacity: 0.05;
-      pointer-events: none;
+      opacity: 0.04;
     }
 
     @media(max-width: 768px) {
-      section {
-        padding: 1.5rem;
-      }
-
-      header h1 {
-        font-size: 2.5rem;
-      }
+      section { padding: 1.5rem; }
+      header h1 { font-size: 2.5rem; }
     }
   </style>
 </head>
 <body>
 
-  <div class="particles"></div>
+<div class="particles"></div>
 
-  <header>
-    <h1>Nambert Jones L</h1>
-    <div class="typed"></div>
-  </header>
+<header>
+  <h1>Nambert Jones L</h1>
+  <div class="typed"></div>
+  <a class="btn" href="your-resume.pdf" download>Download Resume</a>
+</header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#testimonials">Testimonials</a>
+  <a href="#contact">Contact</a>
+</nav>
 
-  <section id="about">
-    <h2>About Me</h2>
+<section id="about">
+  <h2>About Me</h2>
+  <p>I’m a Full Stack Developer building futuristic web apps using React, Node.js, and AI. I love solving real-world problems through code.</p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
+    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"/>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project">
+    <h3>Phish Eye – AI Phishing Detection</h3>
+    <p>Built with Google Gemini AI and Nmap to detect phishing from email content and scan linked sites.</p>
+    <p><strong>Stack:</strong> Node.js, Gemini API, Nmap, Express</p>
     <p>
-      I’m a Full Stack Developer who builds functional, futuristic, and blazing-fast web applications.
-      From React to REST APIs, I architect and develop powerful solutions that scale.
+      <a href="#" class="btn">Live Demo</a>
+      <a href="#" class="btn">GitHub</a>
     </p>
-  </section>
+  </div>
+</section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"/>
-    </div>
-  </section>
+<section id="experience">
+  <h2>Experience / Timeline</h2>
+  <div class="timeline-item">
+    <h3>2025: Attended Make-a-Thon 1.0</h3>
+    <p>An internal hackathon hosted by my college focused on innovative solutions and team collaboration.</p>
+  </div>
+</section>
 
-  <section id="projects">
-    <h2>Projects</h2>
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonial">
+    <p>“Phish Eye is a great initiative blending security with real-time AI analysis.”</p>
+    <strong>– Judge at Make-a-Thon 1.0</strong>
+  </div>
+</section>
 
-    <div class="project">
-      <h3>Phish Eye – AI Phishing Detection</h3>
-      <p>
-        Built a powerful phishing detector using Google Gemini AI and Nmap to analyze suspicious email content and scan linked websites. Hosted and deployed for real-time alerts.
-      </p>
-      <p><strong>Stack:</strong> Node.js, Gemini API, Nmap, Express</p>
-      <p><a href="#" style="color:#00ffe7;">GitHub Repo</a></p>
-    </div>
+<section id="contact">
+  <h2>Contact</h2>
+  <form action="https://formspree.io/f/yourFormID" method="POST">
+    <p><input type="text" name="name" placeholder="Your Name" required style="padding:10px; width:100%; margin-bottom:10px;"></p>
+    <p><input type="email" name="email" placeholder="Your Email" required style="padding:10px; width:100%; margin-bottom:10px;"></p>
+    <p><textarea name="message" placeholder="Your Message" required style="padding:10px; width:100%; height:100px;"></textarea></p>
+    <p><button type="submit" class="btn">Send Message</button></p>
+  </form>
+  <p>Email: <a href="mailto:nambert.l08@gmail.com">nambert.l08@gmail.com</a></p>
+  <p>GitHub: <a href="https://github.com/NambertJones">NambertJones</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/nambert-jones-l-b0878b327">Profile</a></p>
+</section>
 
-    <!-- Add More Projects by Duplicating Above -->
-  </section>
+<footer>
+  &copy; 2025 Nambert Jones L | Designed for the Future 💡
+</footer>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:nambert.l08@gmail.com">nambert.l08@gmail.com</a></p>
-    <p>GitHub: <a href="https://github.com/NambertJones">https://github.com/NambertJones</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/nambert-jones-l-b0878b327">https://www.linkedin.com/in/nambert-jones-l-b0878b327</a></p>
-  </section>
+<script>
+  new Typed('.typed', {
+    strings: ['Full Stack Developer 👨‍💻', 'React + Node.js Engineer ⚙️', 'Tech Enthusiast 💡'],
+    typeSpeed: 60,
+    backSpeed: 30,
+    loop: true
+  });
 
-  <footer>
-    &copy; 2025 Nambert Jones L | Designed for the future 💡
-  </footer>
-
-  <!-- Typing Animation Script -->
-  <script>
-    const typed = new Typed('.typed', {
-      strings: ['Full Stack Developer 👨‍💻', 'React + Node.js Engineer ⚙️', 'Tech Enthusiast 💡'],
-      typeSpeed: 60,
-      backSpeed: 30,
-      loop: true
-    });
-  </script>
+  AOS.init();
+</script>
 
 </body>
 </html>
