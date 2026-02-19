@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nambert Jones L | Full Stack Dev</title>
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto+Mono&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto+Mono&display=swap"
+    rel="stylesheet">
+
   <!-- Typed.js & AOS -->
   <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -71,7 +73,8 @@
       transition: 0.3s;
     }
 
-    nav a:hover, nav a.active {
+    nav a:hover,
+    nav a.active {
       background: #3cf2c5;
       color: #121212;
     }
@@ -99,7 +102,9 @@
       transform: scale(1.3);
     }
 
-    .project, .testimonial, .timeline-item {
+    .project,
+    .testimonial,
+    .timeline-item {
       background: #1e1e1e;
       padding: 1.5rem;
       border-left: 4px solid #3cf2c5;
@@ -113,7 +118,8 @@
       transform: scale(1.02);
     }
 
-    .project h3, .testimonial strong {
+    .project h3,
+    .testimonial strong {
       color: #3cf2c5;
     }
 
@@ -147,7 +153,8 @@
 
     .particles {
       position: fixed;
-      top: 0; left: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       background: url('https://assets.codepen.io/13471/sparkles.gif') center/cover;
@@ -156,126 +163,156 @@
     }
 
     @media(max-width: 768px) {
-      section { padding: 1.5rem; }
-      header h1 { font-size: 2.5rem; }
+      section {
+        padding: 1.5rem;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<div class="particles"></div>
+  <div class="particles"></div>
 
-<header>
-  <h1>Nambert Jones L</h1>
-  <div class="typed"></div>
-  <a href="assests/Nambert Jones L Resume.pdf" class="btn" target="_blank">View Resume</a>
-</header>
+  <header>
+    <h1>Nambert Jones L</h1>
+    <div class="typed"></div>
+    <a href="assets/Nambert Jones L Resume.pdf" class="btn" target="_blank">View Resume</a>
+  </header>
 
-<nav>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="certifications.html">Certifications</a>
-  <a href="#experience">Experience</a>
-  <a href="#testimonials">Testimonials</a>
-  <a href="#contact">Contact</a>
-</nav>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="certifications.html">Certifications</a>
+    <a href="#experience">Experience</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-<section id="about" style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
-  <!-- Profile Photo -->
-  <img src="Photo.jpg" alt="Nambert Jones L" 
-       style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #3cf2c5; box-shadow: 0 0 10px rgba(60, 242, 197, 0.4);" />
+  <section id="about" style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
+    <!-- Profile Photo -->
+    <img src="Photo.jpg" alt="Nambert Jones L"
+      style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #3cf2c5; box-shadow: 0 0 10px rgba(60, 242, 197, 0.4);" />
 
-  <!-- About Content -->
-  <div style="flex: 1;">
-    <h2>About Me</h2>
-    <p>I’m a Full Stack Developer building futuristic web apps using React, Node.js, and AI. I love solving real-world problems through code.</p>
-  </div>
-</section>
-
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="skills">
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"/>
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg"/>
-  </div>
-</section>
-
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="project">
-    <h3>Phish Eye – AI Phishing Detection</h3>
-    <p>Built with Google Gemini AI and Nmap to detect phishing from email content and scan linked sites.</p>
-    <p><strong>Stack:</strong> Node.js, Gemini API, Nmap, Express</p>
-    <p>
-      <a href="https://phisheye.works/" class="btn">Live Demo</a>
-      <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye" class="btn">FrontEnd</a>
-      <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye" class="btn">BackEnd</a>
-    </p>
-  </div>
-</section>
-
-<section id="experience">
-  <h2>Experience / Timeline</h2>
-
-   <!-- Hackathon -->
-  <div class="timeline-item">
-    <h3>March 2025: Attended Make-a-Thon 1.0</h3>
-    <p>An internal hackathon hosted by my college focused on innovative solutions and team collaboration.</p>
-    <a href="assests/Competitions/makeathon.pdf" target="_blank" class="btn">View Certificate</a>
-  </div>
-
-  <!-- Internship -->
-  <div class="timeline-item">
-    <h3>Jun 2025: Data Science Intern</h3>
-    <p>Completed internship at <strong>BigBucks Innovation Pvt. Ltd.</strong> focusing on data science tasks,
-       data preprocessing, and basic analytics projects.</p>
-    <a href="assests/intern.pdf" target="_blank" class="btn">View Certificate</a>
-  </div>
+    <!-- About Content -->
+    <div style="flex: 1;">
+      <h2>About Me</h2>
+      <p>I’m a Full Stack Developer building futuristic web apps using React, Node.js, and AI. I love solving real-world
+        problems through code.</p>
+    </div>
   </section>
 
-<section id="testimonials">
-  <h2>Testimonials</h2>
-  <div class="testimonial">
-    <p>“Phish Eye is a great initiative blending security with real-time AI analysis.”</p>
-    <strong>– Judge at Make-a-Thon 1.0</strong>
-  </div>
-</section>
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" />
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" />
+    </div>
+  </section>
 
-<section id="contact">
-  <h2>Contact</h2>
-  <form action="https://formspree.io/f/yourFormID" method="POST">
-    <p><input type="text" name="name" placeholder="Your Name" required style="padding:10px; width:100%; margin-bottom:10px;"></p>
-    <p><input type="email" name="email" placeholder="Your Email" required style="padding:10px; width:100%; margin-bottom:10px;"></p>
-    <p><textarea name="message" placeholder="Your Message" required style="padding:10px; width:100%; height:100px;"></textarea></p>
-    <p><button type="submit" class="btn">Send Message</button></p>
-  </form>
-  <p><span style="color: white;">Email:</span> <a href="mailto:nambert.l08@gmail.com" style="color: #00ff88;">nambert.l08@gmail.com</a></p>
-  <p><span style="color: white;">GitHub:</span> <a href="https://github.com/NambertJones" style="color: #00ff88;">NambertJones</a></p>
-  <p><span style="color: white;">LinkedIn:</span> <a href="https://www.linkedin.com/in/nambert-jones-l-b0878b327" style="color: #00ff88;">Profile</a></p>
-</section>
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>Phish Eye – AI Phishing Detection</h3>
+      <p>Built with Google Gemini AI and Nmap to detect phishing from email content and scan linked sites.</p>
+      <p><strong>Stack:</strong> Node.js, Gemini API, Nmap, Express</p>
+      <p>
+        <a href="https://phisheye.works/" class="btn">Live Demo</a>
+        <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye" class="btn">FrontEnd</a>
+        <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye" class="btn">BackEnd</a>
+      </p>
+    </div>
+  </section>
 
-<footer>
-  &copy; 2025 Nambert Jones L | Designed for the Future 💡
-</footer>
+  <section id="experience">
+    <h2>Experience / Timeline</h2>
 
-<script>
-  new Typed('.typed', {
-    strings: ['Full Stack Developer 👨‍💻', 'React + Node.js Engineer ⚙️', 'Tech Enthusiast 💡'],
-    typeSpeed: 60,
-    backSpeed: 30,
-    loop: true
-  });
+    <!-- Codefest -->
+    <div class="timeline-item">
+      <h3>Aug 2025: Codefest – GeeksforGeeks</h3>
+      <p>Participated in the "CODEFEST" event conducted by the Department of CSE in association with GeeksforGeeks
+        Campus Body.</p>
+      <a href="assets/Competitions/Geeks for geeks.pdf" target="_blank" class="btn">View Certificate</a>
+    </div>
 
-  AOS.init();
-</script>
+    <!-- Hackathon -->
+    <div class="timeline-item">
+      <h3>March 2025: Attended Make-a-Thon 1.0</h3>
+      <p>An internal hackathon hosted by my college focused on innovative solutions and team collaboration.</p>
+      <a href="assets/Competitions/makeathon.pdf" target="_blank" class="btn">View Certificate</a>
+    </div>
+
+    <!-- Internship -->
+    <div class="timeline-item">
+      <h3>Jun 2025: Data Science Intern</h3>
+      <p>Completed internship at <strong>BigBucks Innovation Pvt. Ltd.</strong> focusing on data science tasks,
+        data preprocessing, and basic analytics projects.</p>
+      <a href="assets/Intern 1.pdf" target="_blank" class="btn">View Certificate</a>
+    </div>
+
+    <!-- Internship 2 -->
+    <div class="timeline-item">
+      <h3>Dec 2025: Full Stack Development Intern</h3>
+      <p>Completed internship at <strong>BIG-SI-BUCKS INNOVATION PRIVATE LIMITED</strong>. Worked on full stack
+        development tasks in offline mode.</p>
+      <a href="assets/Intern 2.pdf" target="_blank" class="btn">View Certificate</a>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <h2>Testimonials</h2>
+    <div class="testimonial">
+      <p>“Phish Eye is a great initiative blending security with real-time AI analysis.”</p>
+      <strong>– Judge at Make-a-Thon 1.0</strong>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form action="https://formspree.io/f/yourFormID" method="POST">
+      <p><input type="text" name="name" placeholder="Your Name" required
+          style="padding:10px; width:100%; margin-bottom:10px;"></p>
+      <p><input type="email" name="email" placeholder="Your Email" required
+          style="padding:10px; width:100%; margin-bottom:10px;"></p>
+      <p><textarea name="message" placeholder="Your Message" required
+          style="padding:10px; width:100%; height:100px;"></textarea></p>
+      <p><button type="submit" class="btn">Send Message</button></p>
+    </form>
+    <p><span style="color: white;">Email:</span> <a href="mailto:nambert.l08@gmail.com"
+        style="color: #00ff88;">nambert.l08@gmail.com</a></p>
+    <p><span style="color: white;">GitHub:</span> <a href="https://github.com/NambertJones"
+        style="color: #00ff88;">NambertJones</a></p>
+    <p><span style="color: white;">LinkedIn:</span> <a href="https://www.linkedin.com/in/nambert-jones-l-b0878b327"
+        style="color: #00ff88;">Profile</a></p>
+  </section>
+
+  <footer>
+    &copy; 2026 Nambert Jones L | Designed for the Future 💡
+  </footer>
+
+  <script>
+    new Typed('.typed', {
+      strings: ['Full Stack Developer 👨‍💻', 'React + Node.js Engineer ⚙️', 'Tech Enthusiast 💡'],
+      typeSpeed: 60,
+      backSpeed: 30,
+      loop: true
+    });
+
+    AOS.init();
+  </script>
 
 </body>
+
 </html>
