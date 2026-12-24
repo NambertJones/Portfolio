@@ -1,326 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nambert Jones L | Full Stack Dev</title>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto+Mono&display=swap"
-    rel="stylesheet">
-
-  <!-- Typed.js & AOS -->
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-  <!-- SEO + Social Preview -->
-  <meta name="description" content="Portfolio of Nambert Jones L, Full Stack Developer and Tech Enthusiast.">
-  <meta property="og:title" content="Nambert Jones L | Full Stack Developer">
-  <meta property="og:image" content="https://yourdomain.com/preview.png">
-  <meta property="og:description" content="Crafting futuristic web apps using React, Node, and AI.">
-  <link rel="icon" href="favicon.ico" />
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: #121212;
-      color: #eaeaea;
-      font-family: 'Roboto Mono', monospace;
-    }
-
-    header {
-      text-align: center;
-      padding: 6rem 1rem 2rem;
-      background: radial-gradient(ellipse at center, #1c1c1c 0%, #121212 100%);
-    }
-
-    header h1 {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 3.5rem;
-      color: #3cf2c5;
-      text-shadow: 0 0 8px rgba(60, 242, 197, 0.4);
-    }
-
-    .typed {
-      font-size: 1.2rem;
-      color: #ff4f81;
-      margin-top: 1rem;
-      text-shadow: 0 0 5px rgba(255, 79, 129, 0.4);
-    }
-
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 1.5rem;
-      margin: 2rem 0;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #eaeaea;
-      text-decoration: none;
-      padding: 0.5rem 1rem;
-      border: 1px solid #3cf2c5;
-      border-radius: 5px;
-      transition: 0.3s;
-    }
-
-    nav a:hover,
-    nav a.active {
-      background: #3cf2c5;
-      color: #121212;
-    }
-
-    section {
-      padding: 2rem 4rem;
-      max-width: 1100px;
-      margin: auto;
-    }
-
-    h2 {
-      border-bottom: 2px solid #3cf2c5;
-      display: inline-block;
-      margin-bottom: 1rem;
-      color: #ff4f81;
-    }
-
-    .skills img {
-      width: 50px;
-      margin: 10px;
-      transition: transform 0.3s;
-    }
-
-    .skills img:hover {
-      transform: scale(1.3);
-    }
-
-    .project,
-    .testimonial,
-    .timeline-item {
-      background: #1e1e1e;
-      padding: 1.5rem;
-      border-left: 4px solid #3cf2c5;
-      border-radius: 10px;
-      margin-bottom: 2rem;
-      transition: 0.3s;
-    }
-
-    .project:hover {
-      background: #2a2a2a;
-      transform: scale(1.02);
-    }
-
-    .project h3,
-    .testimonial strong {
-      color: #3cf2c5;
-    }
-
-    .contact a {
-      color: #00ff88;
-      text-decoration: underline;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.5rem 1rem;
-      background: #3cf2c5;
-      color: #121212;
-      font-weight: bold;
-      text-decoration: none;
-      border-radius: 5px;
-      transition: 0.3s;
-    }
-
-    .btn:hover {
-      background: #2fe3b4;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem;
-      background: #1a1a1a;
-      color: #777;
-    }
-
-    .particles {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: url('https://assets.codepen.io/13471/sparkles.gif') center/cover;
-      z-index: -1;
-      opacity: 0.04;
-    }
-
-    @media(max-width: 768px) {
-      section {
-        padding: 1.5rem;
-      }
-
-      header h1 {
-        font-size: 2.5rem;
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nambert Jones L</title>
+  <meta name="description" content="Portfolio of Nambert Jones L, a computer science student in Chennai who builds on-device AI, web apps and Minecraft mods.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nambert Jones L">
+  <meta property="og:description" content="On-device AI, web apps and Minecraft mods.">
+  <meta property="og:url" content="https://nambertjones.github.io/Portfolio/">
+  <meta property="og:image" content="https://nambertjones.github.io/Portfolio/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#8ed1f7">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Jersey+20&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Lay the page out for the 3D world only where the browser can draw it
+    try {
+      if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('has-3d');
+    } catch {}
+  </script>
 </head>
-
 <body>
+  <a class="skip" href="#projects">Skip to projects</a>
 
-  <div class="particles"></div>
+  <canvas id="world" aria-hidden="true"></canvas>
 
-  <header>
-    <h1>Nambert Jones L</h1>
-    <div class="typed"></div>
-    <a href="assets/Nambert Jones L Resume.pdf" class="btn" target="_blank">View Resume</a>
+  <header class="hero" id="top" data-stop="hero">
+    <nav class="wrap" aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="wrap intro">
+      <div>
+        <h1>Nambert Jones&nbsp;L</h1>
+        <p class="lead">I’m a computer science student in Chennai. I build <span class="nw">on-device</span> AI, web apps and Minecraft mods, and I like making slow things run fast.</p>
+        <p class="actions">
+          <a class="btn" href="assets/Nambert%20Jones%20L%20Resume.pdf">Read my resume</a>
+          <a class="btn plain" href="https://github.com/NambertJones">GitHub</a>
+        </p>
+      </div>
+        <fieldset class="tps">
+          <legend>Server speed</legend>
+          <label><input type="radio" name="tps" value="5"><span>5 TPS</span></label>
+          <label><input type="radio" name="tps" value="20" checked><span>20 TPS</span></label>
+          <p>The Tamilcraft server ran at 5 ticks per second before my mod, and at a full 20 after it. Switch to feel the difference, or click the island to place blocks.</p>
+        </fieldset>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="certifications.html">Certifications</a>
-    <a href="#experience">Experience</a>
-    <a href="#testimonials">Testimonials</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <main>
+    <section class="grass" id="about">
+      <div class="panel about" data-stop="about">
+        <img src="Photo.jpg" width="390" height="457" alt="Portrait of Nambert Jones">
+        <div>
+          <h2>About me</h2>
+          <p class="big">I’m in my third year of a BE in Computer Science at St. Joseph’s College of Engineering, graduating in 2028.</p>
+          <p>I’ve completed three internships in data science and full stack development. In September 2026 I reached the final 26 of the iQOO Hackathon Chennai City Battle with iQForge, built in a 30-hour sprint. I also mod game servers and model my own items in Blender.</p>
+        </div>
+      </div>
+    </section>
 
-  <section id="about" style="display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;">
-    <!-- Profile Photo -->
-    <img src="Photo.jpg" alt="Nambert Jones L"
-      style="width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 3px solid #3cf2c5; box-shadow: 0 0 10px rgba(60, 242, 197, 0.4);" />
+    <section class="soil" id="projects">
+      <h2 class="sr">Projects</h2>
+      <article class="panel " data-stop="forge">
+            <h3>iQForge</h3>
+            <p class="big">A developer assistant that runs its AI model on the phone, so your code never leaves it.</p>
+            <p>I compiled the llama.cpp Hexagon backend and sent its matrix maths to the phone’s Hexagon Tensor Processor over FastRPC. It holds <span class="nw">16–23</span> tokens a second, against <span class="nw">4–6</span> on a throttled CPU, and leaves the CPU free for the interface and Git.</p>
+            <p>It reviews pull requests, analyses diffs and helps recover from CI downtime, all on the device.</p>
+            <p class="stack">C++, Kotlin, llama.cpp, Hexagon SDK, FastRPC</p>
+      </article>
+      <article class="panel race" data-stop="race">
+            <div class="lane"><h4>On the CPU <b>4–6 tokens/s</b></h4><p id="cpu"></p></div>
+            <div class="lane fast"><h4>On the Hexagon processor <b>16–23 tokens/s</b></h4><p id="npu"></p></div>
+            <button class="btn" id="run" type="button">Race them</button>
+            <p class="note">A replay at 5 and 20 tokens a second with sample text, counting one word as one token.</p>
+      </article>
+      <article class="panel " data-stop="tamil">
+        <div class="art ticks" role="img" aria-label="Ticks per second: 5 before the mod, 20 after">
+          <p>Before <b>5</b></p><div class="bar" data-on="5"></div>
+          <p>After <b>20</b></p><div class="bar" data-on="20"></div>
+        </div>
+        <h3>Tamilcraft server mod</h3>
+        <p>A server-side optimization mod for a Cobblemon server. I profiled and restructured entity ticking, memory allocation and chunk updates, taking it from 5 TPS to a stable 20, the most a server can run. I also set up its Linux VPS.</p>
+        <p class="stack">Java, Fabric and Forge, Pterodactyl, Linux</p>
+      </article>
+      <article class="panel " data-stop="badges">
+        <h3>Gym badge mod</h3>
+        <p>A Pokémon-style progression mod. Beat a gym leader and you earn their badge as a real item in your inventory. I modelled and textured the 3D badges in Blender.</p>
+        <p class="stack">Java, Blender, JSON datapacks</p>
+      </article>
+      <article class="panel " data-stop="cake">
+        <h3>Jesvi Home Baking</h3>
+        <p>An online shop for a home bakery, with WhatsApp ordering and a support assistant that answers from the shop’s own information. The owner’s portal handles menus, CSV and Excel import, and PDF invoices.</p>
+        <p class="stack">React, FastAPI, LangChain, ChromaDB, Firebase</p>
+        <p class="links"><a href="https://jesvi.vercel.app/">Visit the shop</a></p>
+      </article>
+      <article class="panel " data-stop="fish">
+        <h3>PhishEye</h3>
+        <p>A Chrome extension and web portal that spot phishing. It reached 90% accuracy across more than 1,000 samples, and its network scan produces a vulnerability report in under 30 seconds.</p>
+        <p class="stack">Node.js, Python, Gemini API, Nmap</p>
+        <p class="links"><a href="https://phisheye.works/">Open PhishEye</a> <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye">Frontend code</a> <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye">Backend code</a></p>
+      </article>
+      <article class="panel " data-stop="agents">
+          <h3>Multi AI Chat</h3>
+          <p>A team of AI agents, including a planner, a researcher and a market analyst, that writes business plans and answers questions about your PDFs. Built in Python with Streamlit.</p>
+          <p class="links"><a href="https://github.com/NambertJones/Multiple-AI-Chat">View the code</a></p>
+      </article>
+    </section>
 
-    <!-- About Content -->
-    <div style="flex: 1;">
-      <h2>About Me</h2>
-      <p>I’m a Full Stack Developer building futuristic web apps using React, Node.js, and AI. I love solving real-world
-        problems through code.</p>
-    </div>
-  </section>
+    <section class="stone" id="experience">
+      <article class="panel " data-stop="mine">
+        <h2>Experience</h2>
+        <ol class="jobs">
+          <li>
+            <p class="when">Jun to Jul 2026</p>
+            <div>
+              <h3>Data science intern, Pantech eLearning</h3>
+              <p>A 32-day practical internship in data science and analytical modelling. I used Python for data extraction, preprocessing and exploratory analysis across project datasets.</p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Dec 2025</p>
+            <div>
+              <h3>Full stack development intern, Big Bucks Innovation</h3>
+              <p>I built five interactive UI modules with MongoDB, Express, React and Node.js, cut 200 ms from API response times, and used generative AI to automate internal documentation, making it 25% more efficient.</p>
+              <p class="links"><a href="assets/Intern%202.pdf">See the certificate</a></p>
+            </div>
+          </li>
+          <li>
+            <p class="when">Jun 2025</p>
+            <div>
+              <h3>Data science intern, Big Bucks Innovation</h3>
+              <p>I cleaned more than 10,000 raw records for machine learning and automated the exploratory analysis with Pandas, saving over 10 hours of manual work a week.</p>
+              <p class="links"><a href="assets/Intern%201.pdf">See the certificate</a></p>
+            </div>
+          </li>
+        </ol>
+      </article>
+      <div class="panel " data-stop="events">
+        <h2>Hackathons and events</h2>
+        <ul class="events">
+          <li><b>iQOO Hackathon, Chennai City Battle</b><span>Finalist, top 26. September 2026</span></li>
+          <li><b>The Foundry AI Hackathon</b><span>Participant</span></li>
+          <li><b>GeeksforGeeks Codefest</b><span>Participant. August 2025. <a href="assets/Competitions/Geeks%20for%20geeks.pdf">Certificate</a></span></li>
+          <li><b>Make-a-Thon 1.0</b><span>Cybersecurity track, 24 hours. March 2025. <a href="assets/Competitions/makeathon.pdf">Certificate</a></span></li>
+        </ul>
+      </div>
+    </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <div class="skills">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" />
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" />
-    </div>
-  </section>
+    <section class="deep" id="skills">
+      <div class="panel " data-stop="ore">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>Python, JavaScript, C and C++, Java, Kotlin, SQL, HTML and CSS</dd></div>
+          <div><dt>Web and mobile</dt><dd>React, Node.js, Express, MongoDB, Firebase, REST APIs, Jetpack Compose</dd></div>
+          <div><dt>AI and systems</dt><dd>LangChain, ChromaDB, FastAPI, llama.cpp, Hexagon SDK, Docker, Git, Vercel, Linux servers</dd></div>
+          <div><dt>Modding and 3D</dt><dd>Fabric and Forge, Blender, Pterodactyl, DaVinci Resolve</dd></div>
+        </dl>
+      </div>
+      <div class="panel " data-stop="certs">
+        <h2 id="certificates">Certificates</h2>
+        <p class="big">Elite certification in Java from SINE, IIT Bombay, with a score of 92.5%.</p>
+        <ul class="certs">
+          <li><b>Python for Data Science</b><span>IIT Madras, NPTEL</span></li>
+          <li><a href="assets/Courses/IntroDataScience.pdf">Introduction to Data Science</a><span>Cisco, Feb 2026</span></li>
+          <li><a href="assets/Courses/IntroIOT.pdf">Introduction to IoT</a><span>Cisco, Feb 2026</span></li>
+          <li><a href="assets/Courses/JavaScript.pdf">JavaScript</a><span>Infosys Springboard, Sep 2025</span></li>
+          <li><a href="assets/Courses/CSS3.pdf">CSS3</a><span>Infosys Springboard, Sep 2025</span></li>
+          <li><a href="assets/Courses/HTML.pdf">HTML5</a><span>Infosys Springboard, Sep 2025</span></li>
+          <li><a href="assets/Courses/IntroCyber.pdf">Introduction to Cybersecurity</a><span>Cisco, Jul 2025</span></li>
+          <li><a href="assets/Courses/NetworkingBasics.pdf">Networking Basics</a><span>Cisco, Jul 2025</span></li>
+          <li><a href="assets/Courses/MangoDB.pdf">MongoDB Basics for Students</a><span>MongoDB, Jun 2025</span></li>
+          <li><a href="assets/Courses/NetworkFundamental.pdf">Network Fundamentals</a><span>Infosys Springboard, May 2025</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="project">
-      <h3>Phish Eye – AI Phishing Detection</h3>
-      <p>Built with Google Gemini AI and Nmap to detect phishing from email content and scan linked sites.</p>
-      <p><strong>Stack:</strong> Node.js, Gemini API, Nmap, Express</p>
-      <p>
-        <a href="https://phisheye.works/" class="btn">Live Demo</a>
-        <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye" class="btn">FrontEnd</a>
-        <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye" class="btn">BackEnd</a>
-      </p>
-    </div>
-      <div class="project">
-      <h3>Multi AI Chat</h3>
-      <p>Mini-AutoGPT is a powerful, multi-agent AI system designed to automate complex business tasks and analyze documents. It features a modern Streamlit interface that allows you to deploy a team of specialized AI agents (Planner, Researcher, Market Analyst, etc.) to create comprehensive business plans or interact with your PDF documents.</p>
-      <p><strong>Stack:</strong> Python</p>
-      <p>
-        <a href="https://github.com/NambertJones/Multiple-AI-Chat" class="btn">Github Link</a>
-      </p>
-    </div>
-  </section>
-
-  <section id="experience">
-    <h2>Experience / Timeline</h2>
-
-    <!-- Codefest -->
-    <div class="timeline-item">
-      <h3>Aug 2025: Codefest – GeeksforGeeks</h3>
-      <p>Participated in the "CODEFEST" event conducted by the Department of CSE in association with GeeksforGeeks
-        Campus Body.</p>
-      <a href="assets/Competitions/Geeks for geeks.pdf" target="_blank" class="btn">View Certificate</a>
-    </div>
-
-    <!-- Hackathon -->
-    <div class="timeline-item">
-      <h3>March 2025: Attended Make-a-Thon 1.0</h3>
-      <p>An internal hackathon hosted by my college focused on innovative solutions and team collaboration.</p>
-      <a href="assets/Competitions/makeathon.pdf" target="_blank" class="btn">View Certificate</a>
-    </div>
-
-    <!-- Internship -->
-    <div class="timeline-item">
-      <h3>Jun 2025: Data Science Intern</h3>
-      <p>Completed internship at <strong>BigBucks Innovation Pvt. Ltd.</strong> focusing on data science tasks,
-        data preprocessing, and basic analytics projects.</p>
-      <a href="assets/Intern 1.pdf" target="_blank" class="btn">View Certificate</a>
-    </div>
-
-    <!-- Internship 2 -->
-    <div class="timeline-item">
-      <h3>Dec 2025: Full Stack Development Intern</h3>
-      <p>Completed internship at <strong>BIG-SI-BUCKS INNOVATION PRIVATE LIMITED</strong>. Worked on full stack
-        development tasks in offline mode.</p>
-      <a href="assets/Intern 2.pdf" target="_blank" class="btn">View Certificate</a>
-    </div>
-  </section>
-
-  <section id="testimonials">
-    <h2>Testimonials</h2>
-    <div class="testimonial">
-      <p>“Phish Eye is a great initiative blending security with real-time AI analysis.”</p>
-      <strong>– Judge at Make-a-Thon 1.0</strong>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>Contact</h2>
-    <form action="https://formspree.io/f/yourFormID" method="POST">
-      <p><input type="text" name="name" placeholder="Your Name" required
-          style="padding:10px; width:100%; margin-bottom:10px;"></p>
-      <p><input type="email" name="email" placeholder="Your Email" required
-          style="padding:10px; width:100%; margin-bottom:10px;"></p>
-      <p><textarea name="message" placeholder="Your Message" required
-          style="padding:10px; width:100%; height:100px;"></textarea></p>
-      <p><button type="submit" class="btn">Send Message</button></p>
-    </form>
-    <p><span style="color: white;">Email:</span> <a href="mailto:nambert.l08@gmail.com"
-        style="color: #00ff88;">nambert.l08@gmail.com</a></p>
-    <p><span style="color: white;">GitHub:</span> <a href="https://github.com/NambertJones"
-        style="color: #00ff88;">NambertJones</a></p>
-    <p><span style="color: white;">LinkedIn:</span> <a href="https://www.linkedin.com/in/nambert-jones-l-b0878b327"
-        style="color: #00ff88;">Profile</a></p>
-  </section>
-
-  <footer>
-    &copy; 2026 Nambert Jones L | Designed for the Future 💡
+  <footer class="lava" id="contact">
+      <div class="panel " data-stop="lava">
+      <h2>Get in touch</h2>
+      <p class="mail"><a href="mailto:nambert.l08@gmail.com">nambert.l08@gmail.com</a></p>
+      <p class="links"><a href="https://www.linkedin.com/in/nambert-jones-l/">LinkedIn</a> <a href="https://github.com/NambertJones">GitHub</a> <a href="#top">Back to the surface</a></p>
+      </div>
   </footer>
 
-  <script>
-    new Typed('.typed', {
-      strings: ['Full Stack Developer 👨‍💻', 'React + Node.js Engineer ⚙️', 'Tech Enthusiast 💡'],
-      typeSpeed: 60,
-      backSpeed: 30,
-      loop: true
-    });
-
-    AOS.init();
-  </script>
-
+  <script src="main.js"></script>
+  <script type="module" src="world.js"></script>
 </body>
-
 </html>
