@@ -17,41 +17,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Jersey+20&display=swap">
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Lay the page out for the 3D world only where the browser can draw it
+    try {
+      if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('has-3d');
+    } catch {}
+  </script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
-  <header class="hero" id="top">
-    <canvas id="world" aria-hidden="true"></canvas>
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="hero" id="top" data-stop="hero">
     <nav class="wrap" aria-label="Main">
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="wrap hero-grid">
-      <div class="intro">
+    <div class="wrap intro">
+      <div>
         <h1>Nambert Jones&nbsp;L</h1>
-        <p class="lead">I’m a computer science student in Chennai. I build on-device AI, web apps and Minecraft mods, and I like making slow things run fast.</p>
+        <p class="lead">I’m a computer science student in Chennai. I build <span class="nw">on-device</span> AI, web apps and Minecraft mods, and I like making slow things run fast.</p>
         <p class="actions">
           <a class="btn" href="assets/Nambert%20Jones%20L%20Resume.pdf">Read my resume</a>
           <a class="btn plain" href="https://github.com/NambertJones">GitHub</a>
         </p>
+      </div>
         <fieldset class="tps">
           <legend>Server speed</legend>
           <label><input type="radio" name="tps" value="5"><span>5 TPS</span></label>
           <label><input type="radio" name="tps" value="20" checked><span>20 TPS</span></label>
           <p>The Tamilcraft server ran at 5 ticks per second before my mod, and at a full 20 after it. Switch to feel the difference, or click the island to place blocks.</p>
         </fieldset>
-      </div>
-      <div class="stage" id="stage"></div>
     </div>
   </header>
 
   <main>
-    <canvas class="edge" data-top="#8ed1f7" data-under="#6dbb45" data-fleck="#7fcc55" aria-hidden="true"></canvas>
     <section class="grass" id="about">
-      <div class="wrap about">
+      <div class="panel about" data-stop="about">
         <img src="Photo.jpg" width="390" height="457" alt="Portrait of Nambert Jones">
         <div>
           <h2>About me</h2>
@@ -61,72 +66,56 @@
       </div>
     </section>
 
-    <canvas class="edge" data-top="#6dbb45" data-under="#4a2f21" data-fleck="#5a3b2a" aria-hidden="true"></canvas>
-
     <section class="soil" id="projects">
-      <div class="wrap">
-        <h2>Projects</h2>
-
-        <article class="feature">
-          <div>
+      <h2 class="sr">Projects</h2>
+      <article class="panel " data-stop="forge">
             <h3>iQForge</h3>
             <p class="big">A developer assistant that runs its AI model on the phone, so your code never leaves it.</p>
-            <p>I compiled the llama.cpp Hexagon backend and sent its matrix maths to the phone’s Hexagon Tensor Processor over FastRPC. It holds 16–23 tokens a second, against 4–6 on a throttled CPU, and leaves the CPU free for the interface and Git.</p>
+            <p>I compiled the llama.cpp Hexagon backend and sent its matrix maths to the phone’s Hexagon Tensor Processor over FastRPC. It holds <span class="nw">16–23</span> tokens a second, against <span class="nw">4–6</span> on a throttled CPU, and leaves the CPU free for the interface and Git.</p>
             <p>It reviews pull requests, analyses diffs and helps recover from CI downtime, all on the device.</p>
             <p class="stack">C++, Kotlin, llama.cpp, Hexagon SDK, FastRPC</p>
-          </div>
-          <div class="race">
+      </article>
+      <article class="panel race" data-stop="race">
             <div class="lane"><h4>On the CPU <b>4–6 tokens/s</b></h4><p id="cpu"></p></div>
             <div class="lane fast"><h4>On the Hexagon processor <b>16–23 tokens/s</b></h4><p id="npu"></p></div>
             <button class="btn" id="run" type="button">Race them</button>
             <p class="note">A replay at 5 and 20 tokens a second with sample text, counting one word as one token.</p>
-          </div>
-        </article>
-
-        <div class="pair">
-          <article>
-            <div class="art ticks" role="img" aria-label="Ticks per second: 5 before the mod, 20 after">
-              <p>Before <b>5</b></p><div class="bar" data-on="5"></div>
-              <p>After <b>20</b></p><div class="bar" data-on="20"></div>
-            </div>
-            <h3>Tamilcraft server mod</h3>
-            <p>A server-side optimization mod for a Cobblemon server. I profiled and restructured entity ticking, memory allocation and chunk updates, taking it from 5 TPS to a stable 20, the most a server can run. I also set up its Linux VPS.</p>
-            <p class="stack">Java, Fabric and Forge, Pterodactyl, Linux</p>
-          </article>
-          <article>
-            <div class="art badges" data-art="flame leaf drop"></div>
-            <h3>Gym badge mod</h3>
-            <p>A Pokémon-style progression mod. Beat a gym leader and you earn their badge as a real item in your inventory. I modelled and textured the 3D badges in Blender.</p>
-            <p class="stack">Java, Blender, JSON datapacks</p>
-          </article>
-          <article>
-            <div class="art cake" data-art="cake"></div>
-            <h3>Jesvi Home Baking</h3>
-            <p>An online shop for a home bakery, with WhatsApp ordering and a support assistant that answers from the shop’s own information. The owner’s portal handles menus, CSV and Excel import, and PDF invoices.</p>
-            <p class="stack">React, FastAPI, LangChain, ChromaDB, Firebase</p>
-            <p class="links"><a href="https://jesvi.vercel.app/">Visit the shop</a></p>
-          </article>
-          <article>
-            <div class="art fish" data-art="fish"></div>
-            <h3>PhishEye</h3>
-            <p>A Chrome extension and web portal that spot phishing. It reached 90% accuracy across more than 1,000 samples, and its network scan produces a vulnerability report in under 30 seconds.</p>
-            <p class="stack">Node.js, Python, Gemini API, Nmap</p>
-            <p class="links"><a href="https://phisheye.works/">Open PhishEye</a> <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye">Frontend code</a> <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye">Backend code</a></p>
-          </article>
+      </article>
+      <article class="panel " data-stop="tamil">
+        <div class="art ticks" role="img" aria-label="Ticks per second: 5 before the mod, 20 after">
+          <p>Before <b>5</b></p><div class="bar" data-on="5"></div>
+          <p>After <b>20</b></p><div class="bar" data-on="20"></div>
         </div>
-
-        <article class="small">
+        <h3>Tamilcraft server mod</h3>
+        <p>A server-side optimization mod for a Cobblemon server. I profiled and restructured entity ticking, memory allocation and chunk updates, taking it from 5 TPS to a stable 20, the most a server can run. I also set up its Linux VPS.</p>
+        <p class="stack">Java, Fabric and Forge, Pterodactyl, Linux</p>
+      </article>
+      <article class="panel " data-stop="badges">
+        <h3>Gym badge mod</h3>
+        <p>A Pokémon-style progression mod. Beat a gym leader and you earn their badge as a real item in your inventory. I modelled and textured the 3D badges in Blender.</p>
+        <p class="stack">Java, Blender, JSON datapacks</p>
+      </article>
+      <article class="panel " data-stop="cake">
+        <h3>Jesvi Home Baking</h3>
+        <p>An online shop for a home bakery, with WhatsApp ordering and a support assistant that answers from the shop’s own information. The owner’s portal handles menus, CSV and Excel import, and PDF invoices.</p>
+        <p class="stack">React, FastAPI, LangChain, ChromaDB, Firebase</p>
+        <p class="links"><a href="https://jesvi.vercel.app/">Visit the shop</a></p>
+      </article>
+      <article class="panel " data-stop="fish">
+        <h3>PhishEye</h3>
+        <p>A Chrome extension and web portal that spot phishing. It reached 90% accuracy across more than 1,000 samples, and its network scan produces a vulnerability report in under 30 seconds.</p>
+        <p class="stack">Node.js, Python, Gemini API, Nmap</p>
+        <p class="links"><a href="https://phisheye.works/">Open PhishEye</a> <a href="https://github.com/NambertJones/FrontEnd-Makeathon-PhishEye">Frontend code</a> <a href="https://github.com/NambertJones/Backend-Makeathon-PhishEye">Backend code</a></p>
+      </article>
+      <article class="panel " data-stop="agents">
           <h3>Multi AI Chat</h3>
           <p>A team of AI agents, including a planner, a researcher and a market analyst, that writes business plans and answers questions about your PDFs. Built in Python with Streamlit.</p>
           <p class="links"><a href="https://github.com/NambertJones/Multiple-AI-Chat">View the code</a></p>
-        </article>
-      </div>
+      </article>
     </section>
 
-    <canvas class="edge" data-top="#4a2f21" data-under="#c3c9d1" data-fleck="#adb5bf" aria-hidden="true"></canvas>
-
     <section class="stone" id="experience">
-      <div class="wrap">
+      <article class="panel " data-stop="mine">
         <h2>Experience</h2>
         <ol class="jobs">
           <li>
@@ -153,7 +142,8 @@
             </div>
           </li>
         </ol>
-
+      </article>
+      <div class="panel " data-stop="events">
         <h2>Hackathons and events</h2>
         <ul class="events">
           <li><b>iQOO Hackathon, Chennai City Battle</b><span>Finalist, top 26. September 2026</span></li>
@@ -164,10 +154,8 @@
       </div>
     </section>
 
-    <canvas class="edge" data-top="#c3c9d1" data-under="#232c42" data-fleck="#2f3a55" aria-hidden="true"></canvas>
-
     <section class="deep" id="skills">
-      <div class="wrap">
+      <div class="panel " data-stop="ore">
         <h2>Skills</h2>
         <dl class="skills">
           <div><dt>Languages</dt><dd>Python, JavaScript, C and C++, Java, Kotlin, SQL, HTML and CSS</dd></div>
@@ -175,7 +163,8 @@
           <div><dt>AI and systems</dt><dd>LangChain, ChromaDB, FastAPI, llama.cpp, Hexagon SDK, Docker, Git, Vercel, Linux servers</dd></div>
           <div><dt>Modding and 3D</dt><dd>Fabric and Forge, Blender, Pterodactyl, DaVinci Resolve</dd></div>
         </dl>
-
+      </div>
+      <div class="panel " data-stop="certs">
         <h2 id="certificates">Certificates</h2>
         <p class="big">Elite certification in Java from SINE, IIT Bombay, with a score of 92.5%.</p>
         <ul class="certs">
@@ -192,18 +181,17 @@
         </ul>
       </div>
     </section>
-
-    <canvas class="edge" data-top="#232c42" data-under="#ff7f32" data-fleck="#ffb13d" aria-hidden="true"></canvas>
   </main>
 
   <footer class="lava" id="contact">
-    <div class="wrap">
+      <div class="panel " data-stop="lava">
       <h2>Get in touch</h2>
       <p class="mail"><a href="mailto:nambert.l08@gmail.com">nambert.l08@gmail.com</a></p>
       <p class="links"><a href="https://www.linkedin.com/in/nambert-jones-l/">LinkedIn</a> <a href="https://github.com/NambertJones">GitHub</a> <a href="#top">Back to the surface</a></p>
-    </div>
+      </div>
   </footer>
 
   <script src="main.js"></script>
+  <script type="module" src="world.js"></script>
 </body>
 </html>
